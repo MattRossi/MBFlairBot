@@ -86,7 +86,7 @@ def get_emojis():
 def check_for_valid_user(username):
     try:
         reddit.redditor(username).id
-    except NotFound:
+    except (NotFound, AttributeError):
         return False
     return True
 
